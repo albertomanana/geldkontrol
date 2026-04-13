@@ -1,0 +1,131 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-headline: "Syne", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Core surfaces */
+  --color-surface:          #0d0d0d;
+  --color-surface-low:      #161616;
+  --color-surface-high:     #222222;
+  --color-surface-highest:  #2e2e2e;
+  --color-surface-overlay:  #1a1a1a;
+
+  /* Brand */
+  --color-primary:          #0a84ff;
+  --color-primary-dim:      #0a84ff22;
+  --color-secondary:        #30d158;
+  --color-secondary-dim:    #30d15818;
+  --color-tertiary:         #ff6b35;
+  --color-tertiary-dim:     #ff6b3518;
+
+  /* Text */
+  --color-on-surface:         #f0eeec;
+  --color-on-surface-muted:   #c8c6c4;
+  --color-on-surface-variant: #7a7a7a;
+
+  /* Borders */
+  --color-border:       #252525;
+  --color-border-focus: #0a84ff;
+}
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-surface text-on-surface font-sans;
+    /* Safe-area padding for notched devices */
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--color-surface-highest); border-radius: 2px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-on-surface-variant); }
+
+  /* Focus ring */
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+/* ─── Utilities ──────────────────────────────────────────────────────────── */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+.glass {
+  background: rgba(22, 22, 22, 0.85);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+}
+
+/* Subtle grid texture overlay on surfaces */
+.surface-grid::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* ─── KPI Card glow ──────────────────────────────────────────────────────── */
+.kpi-primary  { box-shadow: 0 0 0 1px var(--color-primary-dim), inset 0 1px 0 rgba(255,255,255,0.04); }
+.kpi-secondary{ box-shadow: 0 0 0 1px var(--color-secondary-dim), inset 0 1px 0 rgba(255,255,255,0.04); }
+.kpi-tertiary { box-shadow: 0 0 0 1px var(--color-tertiary-dim), inset 0 1px 0 rgba(255,255,255,0.04); }
+.kpi-neutral  { box-shadow: 0 0 0 1px rgba(255,255,255,0.04), inset 0 1px 0 rgba(255,255,255,0.04); }
+
+/* ─── Animated pulse dot ─────────────────────────────────────────────────── */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.85); }
+}
+.pulse-dot { animation: pulse-dot 2s ease-in-out infinite; }
+
+/* ─── Skeleton shimmer ───────────────────────────────────────────────────── */
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to   { background-position: 200% 0; }
+}
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-surface-high) 0%,
+    var(--color-surface-highest) 40%,
+    var(--color-surface-high) 80%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+  border-radius: 8px;
+}
+
+/* ─── Safe area bottom padding for bottom nav ─────────────────────────────── */
+.pb-safe-nav { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+
+/* ─── Toast animations ────────────────────────────────────────────────────── */
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes toast-out {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to   { opacity: 0; transform: translateY(-8px) scale(0.96); }
+}
+.toast-enter { animation: toast-in 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.toast-exit  { animation: toast-out 0.2s ease-in forwards; }
